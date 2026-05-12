@@ -50,122 +50,78 @@
       display: flex; align-items: center; letter-spacing: 0.1em;
       text-transform: uppercase; transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--gold); }
     .nav-book {
       background: var(--gold); color: var(--white);
       padding: 0.6rem 1.6rem; font-size: 0.75rem; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
       border: none; cursor: pointer; transition: background 0.2s;
     }
-    .nav-book:hover { background: var(--gold-d); }
 
-    /* ── HERO ── */
+    /* ── FULL WIDTH HERO ── */
     .hero {
-      min-height: 100vh; display: grid; grid-template-columns: 1.2fr 0.8fr;
-      padding-top: 70px;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: var(--navy); color: var(--white); text-align: center;
+      padding: 6rem 2rem; position: relative;
     }
-    .hero-left {
-      background: var(--navy); padding: 6rem 5rem;
-      display: flex; flex-direction: column; justify-content: center;
-      position: relative; overflow: hidden;
-    }
+    .hero-content { max-width: 900px; z-index: 2; }
     .hero-tag {
       font-size: 0.7rem; font-weight: 600; letter-spacing: 0.4em;
       text-transform: uppercase; color: var(--gold);
-      margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;
-      position: relative; z-index: 2;
+      margin-bottom: 2rem; display: flex; justify-content: center; align-items: center; gap: 1rem;
     }
-    .hero-tag::before { content: ''; width: 35px; height: 1px; background: var(--gold); }
+    .hero-tag::before, .hero-tag::after { content: ''; width: 30px; height: 1px; background: var(--gold); }
     h1 {
       font-family: 'DM Serif Display', serif;
-      font-size: clamp(3rem, 5vw, 5rem);
-      line-height: 1.1; color: var(--white); margin-bottom: 2rem;
-      position: relative; z-index: 2;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.1; margin-bottom: 2rem;
     }
     h1 em { font-style: italic; color: var(--gold); }
     .hero-sub {
-      font-size: 1.1rem; font-weight: 300; line-height: 1.8;
-      color: rgba(255,255,255,0.6); max-width: 450px; margin-bottom: 3rem;
-      position: relative; z-index: 2;
+      font-size: 1.15rem; font-weight: 300; line-height: 1.8;
+      color: rgba(255,255,255,0.6); margin: 0 auto 3.5rem; max-width: 600px;
     }
-    .hero-btns { position: relative; z-index: 2; }
-
-    /* ── PRACTICE AREAS ── */
-    .hero-right {
-      background: #f4f1ec; padding: 5rem 3rem;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .hero-right-label {
-      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; 
-      color: var(--mid); margin-bottom: 2rem; font-weight: 600;
-    }
-    .practice-card {
-      background: var(--white); padding: 1.5rem;
-      border-bottom: 1px solid var(--rule);
-      display: flex; justify-content: space-between; align-items: center;
-      transition: all 0.3s ease; cursor: pointer;
-    }
-    .practice-card:hover { background: var(--navy); color: var(--white); }
-    .practice-name { font-family: 'DM Serif Display', serif; font-size: 1.2rem; }
 
     /* ── STRIP ── */
     .strip {
       background: var(--gold); color: var(--white);
       display: grid; grid-template-columns: repeat(4, 1fr); padding: 3.5rem 0;
     }
-    .strip-item { 
-      text-align: center; 
-      border-right: 1px solid rgba(255,255,255,0.2); 
-      padding: 0 1rem;
-    }
+    .strip-item { text-align: center; border-right: 1px solid rgba(255,255,255,0.2); }
     .strip-item:last-child { border-right: none; }
-    .strip-num { font-family: 'DM Serif Display', serif; font-size: 3rem; line-height: 1; margin-bottom: 0.5rem; }
-    .strip-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.8; font-weight: 600; }
+    .strip-num { font-family: 'DM Serif Display', serif; font-size: 3rem; margin-bottom: 0.2rem; }
+    .strip-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.8; }
+
+    /* ── PRACTICE AREAS (UNDER THE FOLD) ── */
+    .expertise { padding: 8rem 0; background: var(--paper); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+    .section-head { margin-bottom: 5rem; text-align: center; }
+    .practice-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .practice-card {
+      background: var(--white); padding: 3rem; border: 1px solid var(--rule);
+      transition: all 0.3s ease;
+    }
+    .practice-card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .practice-name { font-family: 'DM Serif Display', serif; font-size: 1.4rem; display: block; margin-bottom: 1rem; }
+    .practice-desc { font-size: 0.9rem; color: var(--mid); line-height: 1.7; font-weight: 300; }
 
     /* ── BOOKING ── */
     .booking { background: var(--navy); padding: 8rem 0; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
     .booking-head { margin-bottom: 4rem; border-left: 3px solid var(--accent-blue); padding-left: 2rem; }
-    .booking-head h2 { font-family: 'DM Serif Display', serif; color: var(--white); font-size: 3rem; margin-top: 0.5rem; }
-    .booking-head h2 em { font-style: italic; color: var(--accent-blue); }
-    .booking-head p { color: rgba(255,255,255,0.6); max-width: 550px; margin-top: 1.5rem; line-height: 1.8; font-weight: 300; }
-    .eyebrow { color: var(--accent-blue); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.7rem; font-weight: 600; }
+    .booking-head h2 { font-family: 'DM Serif Display', serif; color: var(--white); font-size: 3rem; }
+    .booking-head h2 em { color: var(--accent-blue); font-style: italic; }
 
-    /* ── BUTTONS ── */
     .btn-primary {
-      background: var(--gold); color: white; padding: 1.1rem 2.8rem;
+      background: var(--gold); color: white; padding: 1.2rem 3rem;
       border: none; font-weight: 600; text-transform: uppercase;
       letter-spacing: 0.15em; cursor: pointer; transition: 0.3s;
-      font-family: 'DM Sans', sans-serif; font-size: 0.75rem;
     }
-    .btn-primary:hover { background: var(--gold-d); transform: translateY(-2px); }
-
-    /* ── FOOTER ── */
-    footer {
-      background: #050a1a; color: var(--white);
-      padding: 5rem 3rem 3rem; border-top: 1px solid rgba(255,255,255,0.05);
-    }
-    .footer-grid {
-      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem;
-    }
-    .footer-logo { font-family: 'DM Serif Display', serif; font-size: 1.6rem; text-transform: uppercase; margin-bottom: 1.5rem; }
-    .footer-logo em { color: var(--gold); font-style: italic; }
-    .footer-text { color: rgba(255,255,255,0.4); font-size: 0.85rem; line-height: 1.8; max-width: 300px; }
-    .footer-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 1.5rem; font-weight: 600; }
-    .footer-links { list-style: none; }
-    .footer-links li { margin-bottom: 0.8rem; }
-    .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: 0.2s; }
-    .footer-links a:hover { color: var(--white); }
-    .footer-bottom { padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+    .btn-primary:hover { background: var(--gold-d); }
 
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-right { display: none; }
-      .strip { grid-template-columns: repeat(2, 1fr); row-gap: 3rem; }
-      .strip-item { border-right: none; }
-      nav { padding: 0 1.5rem; }
-      .nav-links { display: none; }
-      .wrap { padding: 0 1.5rem; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .strip { grid-template-columns: 1fr 1fr; gap: 3rem; }
     }
   </style>
 </head>
@@ -175,63 +131,57 @@
   <div class="nav-logo">Apex <em>Legal</em></div>
   <ul class="nav-links">
     <li><a href="#expertise">Expertise</a></li>
-    <li><a href="#approach">Our Approach</a></li>
     <li><a href="#booking">Consultation</a></li>
   </ul>
-  <button class="nav-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Request Consultation</button>
+  <button class="nav-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Started</button>
 </nav>
 
 <div class="hero">
-  <div class="hero-left">
+  <div class="hero-content">
     <div class="hero-tag">Est. 1994 // Premier Advocacy</div>
-    <h1>Defending Your<br>Interests with <em>Precision.</em></h1>
-    <p class="hero-sub">High-stakes litigation, corporate counsel, and intellectual property protection for those who demand excellence.</p>
-    <div class="hero-btns">
-      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Schedule Private Case Review</button>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="hero-right-label">Core Practice Areas</div>
-    <div class="practice-card">
-      <span class="practice-name">Corporate Litigation</span>
-      <span>→</span>
-    </div>
-    <div class="practice-card">
-      <span class="practice-name">Intellectual Property</span>
-      <span>→</span>
-    </div>
-    <div class="practice-card">
-      <span class="practice-name">Mergers & Acquisitions</span>
-      <span>→</span>
-    </div>
-    <div class="practice-card">
-      <span class="practice-name">Crisis Management</span>
-      <span>→</span>
-    </div>
-    <div class="practice-card">
-      <span class="practice-name">Regulatory Compliance</span>
-      <span>→</span>
-    </div>
+    <h1>Defending Your Interests with <em>Precision.</em></h1>
+    <p class="hero-sub">High-stakes litigation, corporate counsel, and intellectual property protection for global leaders.</p>
+    <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Initiate Private Case Review</button>
   </div>
 </div>
 
 <div class="strip">
-  <div class="strip-item"><div class="strip-num">500+</div><div class="strip-label">Cases Resolved</div></div>
-  <div class="strip-item"><div class="strip-num">$2B+</div><div class="strip-label">Capital Recovered</div></div>
-  <div class="strip-item"><div class="strip-num">12</div><div class="strip-label">Senior Partners</div></div>
-  <div class="strip-item"><div class="strip-num">Top 1%</div><div class="strip-label">Legal Rating</div></div>
+  <div class="strip-item"><div class="strip-num">500+</div><div class="strip-label">Cases Won</div></div>
+  <div class="strip-item"><div class="strip-num">$2B+</div><div class="strip-label">Recovered</div></div>
+  <div class="strip-item"><div class="strip-num">12</div><div class="strip-label">Partners</div></div>
+  <div class="strip-item"><div class="strip-num">Top 1%</div><div class="strip-label">Rating</div></div>
 </div>
 
-<!-- BOOKING SECTION WITH GOMEDDO -->
+<div class="expertise" id="expertise">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="hero-tag" style="color:var(--gold); margin-bottom:1rem;">Our Expertise</div>
+      <h2 style="font-family:'DM Serif Display', serif; font-size: 3.5rem;">Legal <em>Matrix</em></h2>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <span class="practice-name">Corporate Litigation</span>
+        <p class="practice-desc">Complex commercial disputes and shareholder litigation handled with aggressive precision.</p>
+      </div>
+      <div class="practice-card">
+        <span class="practice-name">Intellectual Property</span>
+        <p class="practice-desc">Global protection of patents, trade secrets, and trademarks for high-tech industries.</p>
+      </div>
+      <div class="practice-card">
+        <span class="practice-name">Crisis Management</span>
+        <p class="practice-desc">High-level strategic counsel for regulatory investigations and reputation protection.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="booking" id="booking">
   <div class="wrap">
     <div class="booking-head">
-      <div class="eyebrow">Secure Consultation</div>
+      <div style="color: var(--accent-blue); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.7rem; font-weight: 600; margin-bottom: 1rem;">Secure Intake</div>
       <h2>Schedule a <em>Discovery Call</em></h2>
-      <p>Select your legal matter below to view availability. Our GoMeddo-powered system syncs directly with our senior partners' calendars for real-time, secure scheduling.</p>
     </div>
 
-    <!-- GOMEDDO FRONTEND BUILDER -->
     <gomeddo-frontend-builder
       apiKey="0605634a-cb0a-4698-8b57-df6dfaeef2d4"
       developerName="Legal_Service"
@@ -243,39 +193,6 @@
     <script type="module" src="https://frontend.gomeddo.com/gomeddo-frontend-builder.mjs"></script>
   </div>
 </div>
-
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">Apex <em>Legal</em></div>
-        <p class="footer-text">Premier legal advocacy and strategic counsel for corporate entities and high-net-worth individuals worldwide.</p>
-      </div>
-      <div>
-        <div class="footer-title">Practice</div>
-        <ul class="footer-links">
-          <li><a href="#">Litigation</a></li>
-          <li><a href="#">Corporate</a></li>
-          <li><a href="#">IP Rights</a></li>
-          <li><a href="#">Compliance</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-title">Contact</div>
-        <ul class="footer-links">
-          <li><a href="#">Global Offices</a></li>
-          <li><a href="#">Secure Portal</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Press Room</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 Apex Legal Group. All rights reserved.</div>
-      <div>Attorney Advertising. Prior results do not guarantee a similar outcome.</div>
-    </div>
-  </div>
-</footer>
 
 </body>
 </html>
